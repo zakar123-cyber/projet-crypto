@@ -1,0 +1,13 @@
+propriete,bits_hash,succes,nb_essais,nb_essais_theorique,temps_s,essais_par_s
+preimage,14,True,23633,16384,0.0425,555746.5
+seconde_preimage,14,True,7568,16384,0.014,542457.0
+preimage,16,True,101715,65536,0.1933,526222.2
+seconde_preimage,16,True,23443,65536,0.0426,550073.4
+preimage,18,True,959632,262144,1.8729,512368.6
+seconde_preimage,18,True,124508,262144,0.1925,646762.0
+preimage,20,True,2540145,1048576,5.1985,488632.2
+seconde_preimage,20,True,828704,1048576,1.3811,600011.9
+collision,16,True,28,320.8,0.0001,296186.6
+collision,20,True,1126,1283.4,0.0024,470553.2
+collision,24,True,2592,5133.5,0.0052,500432.7
+collision,28,True,18931,20534.1,0.04,473829.9

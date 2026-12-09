@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10},
+}
+
+\title{Cryptanalyse des mots de passe \\
+\large Comparaison expérimentale des stratégies de cassage et des protections}
+\author{Nom Prénom \\ Formation / Cours}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+\subsection{Contexte}
+% Pourquoi le stockage sécurisé des mots de passe est un enjeu critique...
+
+\subsection{Problématique}
+Comment mesurer expérimentalement la résistance de différents mécanismes de
+stockage de mots de passe face aux attaques hors ligne ?
+
+\subsection{Objectifs}
+\begin{itemize}
+  \item Développer une attaque par dictionnaire et une recherche exhaustive.
+  \item Comparer plusieurs profils de mots de passe.
+  \item Étudier l'impact du sel sur les attaques pré-calculées.
+  \item Comparer des fonctions rapides (SHA-256) et des fonctions adaptées
+        au stockage (bcrypt, Argon2).
+  \item Mesurer le débit (essais/s) et le taux de récupération.
+  \item Construire des recommandations.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Modèle théorique}
+\subsection{Hachage cryptographique}
+Une fonction de hachage $H$ transforme un mot de passe $p$ en une empreinte
+$h = H(p)$ de taille fixe, de manière déterministe et (idéalement) à sens
+unique : il est infaisable en pratique de retrouver $p$ à partir de $h$ sans
+tester des candidats.
+
+\subsection{Modèle d'attaquant}
+On suppose un attaquant disposant d'une copie de la base d'empreintes
+(attaque \emph{hors ligne}) et testant des candidats $p'$ jusqu'à trouver
+$H(p') = h$.
+
+\subsection{Espace de recherche}
+Pour un alphabet de taille $|\Sigma|$ et une longueur maximale $L$, l'espace
+de recherche exhaustif vaut :
+\[
+  N = \sum_{\ell=1}^{L} |\Sigma|^{\ell}
+\]
+Le temps moyen de cassage par brute force est alors $T \approx N / (2r)$ où
+$r$ est le débit de hachage (essais/s) de l'attaquant.
+
+\subsection{Rôle du sel}
+Un sel $s$ aléatoire, propre à chaque utilisateur, transforme le hachage en
+$h = H(s \| p)$. Il ne ralentit pas une attaque ciblée sur un seul compte,
+mais invalide les tables précalculées (rainbow tables) car celles-ci
+devraient être reconstruites pour chaque valeur de sel possible.
+
+\subsection{Fonctions adaptées au mot de passe (bcrypt, Argon2)}
+Ces fonctions introduisent un coût calculatoire (et mémoire, pour Argon2)
+paramétrable, afin de réduire volontairement $r$, le débit d'essai de
+l'attaquant, indépendamment de la puissance de calcul disponible.
+
+% ---------------------------------------------------------------------
+\section{Architecture expérimentale}
+\subsection{Jeu de données}
+Trois profils de mots de passe fictifs ont été générés
+(\texttt{generate\_data.py}) :
+\begin{itemize}
+  \item \textbf{faible\_dictionnaire} : mots courants, parfois suivis d'un chiffre ;
+  \item \textbf{moyen\_alphanum\_6\_8} : 6-8 caractères alphanumériques aléatoires ;
+  \item \textbf{fort\_10\_12\_mixte} : 10-12 caractères avec symboles.
+\end{itemize}
+Chaque mot de passe est haché avec quatre mécanismes : SHA-256 sans sel,
+SHA-256 avec sel, bcrypt, Argon2.
+
+\subsection{Cracker}
+Le script \texttt{cracker.py} implémente :
+\begin{itemize}
+  \item une attaque par dictionnaire (liste de mots + variantes simples) ;
+  \item une recherche exhaustive bornée (longueur $\leq 4$, pour rester
+        faisable en TP) ;
+  \item un moteur générique mesurant le nombre d'essais, le temps écoulé et
+        le débit (essais/s).
+\end{itemize}
+
+\subsection{Limites}
+% cf. README.md section "Limites expérimentales" — à reformuler ici.
+
+% ---------------------------------------------------------------------
+\section{Résultats}
+\subsection{Dictionnaire vs brute force}
+% Insérer results/synthese_par_attaque.csv sous forme de tableau \input ou \csvautotabular
+
+\subsection{Impact du sel}
+\begin{figure}[h]
+  \centering
+  % \includegraphics[width=0.8\textwidth]{../results/fig_taux_succes.png}
+  \caption{Taux de réussite par type d'attaque}
+\end{figure}
+
+\subsection{SHA-256 vs bcrypt vs Argon2}
+\begin{figure}[h]
+  \centering
+  % \includegraphics[width=0.8\textwidth]{../results/fig_debit_hachage.png}
+  \caption{Débit de hachage (échelle logarithmique) par algorithme}
+\end{figure}
+
+\subsection{Synthèse par longueur et complexité}
+% Tableau croisant profil x mécanisme x temps de cassage
+
+% ---------------------------------------------------------------------
+\section{Discussion et recommandations}
+\begin{itemize}
+  \item Un mot de passe issu d'un dictionnaire est cassé quasi instantanément,
+        quel que soit le mécanisme de hachage.
+  \item Le sel ne protège pas un compte ciblé, mais empêche les attaques par
+        table précalculée sur l'ensemble de la base.
+  \item SHA-256, même salé, reste des milliers de fois plus rapide à tester
+        que bcrypt/Argon2, ce qui le rend inadapté au stockage de mots de
+        passe malgré sa robustesse cryptographique générale.
+  \item Argon2 (gagnant du Password Hashing Competition) est recommandé par
+        l'OWASP en 2024-2025 comme choix par défaut, bcrypt restant une
+        alternative solide si Argon2 n'est pas disponible.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Challenge final}
+% Décrire le jeu d'empreintes fourni par l'enseignant, la méthodologie
+% appliquée (adaptation de cracker.py), et les résultats obtenus.
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+
+% ---------------------------------------------------------------------
+\section{Références}
+\begin{itemize}
+  \item OWASP Password Storage Cheat Sheet
+  \item NIST SP 800-63B
+  \item Provos, N., Mazières, D. — \emph{A Future-Adaptable Password Scheme} (bcrypt)
+  \item Biryukov, A. et al. — \emph{Argon2: the memory-hard function for password hashing}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,8 @@
+attaque,taux_succes,essais_moyen,essais_par_s_moyen
+bruteforce_sha256_no_salt_maxlen4,0.0,1727604.0,1391038.127
+dictionnaire_argon2,0.2,15.0,950406.76
+dictionnaire_avec_sel,0.333,1298.911,1527789.589
+dictionnaire_bcrypt,0.2,15.0,1101846.4
+dictionnaire_sans_sel,0.333,1298.911,1570592.324
+dictionnaire_sha256,1.0,1023.4,1536900.4
+dictionnaire_sha256_no_salt,0.333,1298.911,1457226.524

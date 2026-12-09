@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Cryptanalyse des mots de passe</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #171a23; --text: #e8e9ed; --muted: #9aa0ac;
+    --border: #262a35;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f7fb; --card: #ffffff; --text: #1a1d27; --muted: #5a6072; --border: #e3e5ec; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text); margin: 0; padding: 32px 20px 60px;
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 28px; }
+  .stats-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 22px; min-width: 180px;
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 700; }
+  .stat-label { color: var(--muted); font-size: 0.85rem; }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 24px 28px; margin-bottom: 22px;
+  }
+  .chart-card h3 { margin-top: 0; font-size: 1.05rem; font-weight: 600; }
+  .bar { transition: opacity 0.15s; }
+  .bar:hover { opacity: 0.75; }
+  .bar-label { font-size: 12px; fill: var(--text); font-family: inherit; }
+  .bar-value { font-size: 12px; fill: var(--muted); font-family: inherit; }
+  .axis-line { stroke: var(--muted); stroke-width: 1; }
+  .axis-gridline { stroke: var(--border); stroke-width: 1; }
+  .axis-tick { font-size: 11px; fill: var(--muted); font-family: inherit; }
+  .axis-unit { font-size: 11px; fill: var(--muted); font-family: inherit; }
+  .chart-caption { color: var(--muted); font-size: 0.78rem; margin: 10px 0 0; }
+  .footer-note { color: var(--muted); font-size: 0.8rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+  <h1>Cryptanalyse des mots de passe — Dashboard</h1>
+  <p class="subtitle">Résultats expérimentaux calculés localement (données de laboratoire, aucun système tiers).</p>
+
+  <div class="stats-row">
+    
+    <div class="stat-card"><div class="stat-num">195</div><div class="stat-label">tentatives d'attaque enregistrées</div></div>
+    <div class="stat-card"><div class="stat-num">52</div><div class="stat-label">attaques réussies</div></div>
+    
+  </div>
+
+  
+<div class="chart-card">
+  <h3>Taux de réussite par type d&#x27;attaque</h3>
+  <svg viewBox="0 0 832 550" width="100%" style="max-width:832px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="812" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="812" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">0.00</text><line x1="70" y1="352.0" x2="812" y2="352.0" class="axis-gridline" /><text x="60" y="356.0" text-anchor="end" class="axis-tick">0.20</text><line x1="70" y1="284.0" x2="812" y2="284.0" class="axis-gridline" /><text x="60" y="288.0" text-anchor="end" class="axis-tick">0.40</text><line x1="70" y1="216.0" x2="812" y2="216.0" class="axis-gridline" /><text x="60" y="220.0" text-anchor="end" class="axis-tick">0.60</text><line x1="70" y1="148.0" x2="812" y2="148.0" class="axis-gridline" /><text x="60" y="152.0" text-anchor="end" class="axis-tick">0.80</text><line x1="70" y1="80.0" x2="812" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">1</text>
+    
+    <rect x="88.0" y="80.0" width="70" height="340.0"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>dictionnaire_sha256: 1.00 </title>
+    </rect>
+    <text x="123.0" y="72.0" text-anchor="middle"
+          class="bar-value">1.00</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      dictionnaire_sha256
+    </text>
+    <rect x="194.0" y="306.8" width="70" height="113.2"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>dictionnaire_avec_sel: 0.33 </title>
+    </rect>
+    <text x="229.0" y="298.8" text-anchor="middle"
+          class="bar-value">0.33</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      dictionnaire_avec_sel
+    </text>
+    <rect x="300.0" y="306.8" width="70" height="113.2"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>dictionnaire_sans_sel: 0.33 </title>
+    </rect>
+    <text x="335.0" y="298.8" text-anchor="middle"
+          class="bar-value">0.33</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      dictionnaire_sans_sel
+    </text>
+    <rect x="406.0" y="306.8" width="70" height="113.2"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>dictionnaire_sha256_no_salt: 0.33 </title>
+    </rect>
+    <text x="441.0" y="298.8" text-anchor="middle"
+          class="bar-value">0.33</text>
+    <text x="441.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 441.0 434.0)">
+      dictionnaire_sha256_no_salt
+    </text>
+    <rect x="512.0" y="352.0" width="70" height="68.0"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>dictionnaire_argon2: 0.20 </title>
+    </rect>
+    <text x="547.0" y="344.0" text-anchor="middle"
+          class="bar-value">0.20</text>
+    <text x="547.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 547.0 434.0)">
+      dictionnaire_argon2
+    </text>
+    <rect x="618.0" y="352.0" width="70" height="68.0"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>dictionnaire_bcrypt: 0.20 </title>
+    </rect>
+    <text x="653.0" y="344.0" text-anchor="middle"
+          class="bar-value">0.20</text>
+    <text x="653.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 653.0 434.0)">
+      dictionnaire_bcrypt
+    </text>
+    <rect x="724.0" y="418.0" width="70" height="2.0"
+          rx="6" fill="#4caf7d" class="bar">
+      <title>bruteforce_sha256_no_salt_maxlen4: 0.00 </title>
+    </rect>
+    <text x="759.0" y="410.0" text-anchor="middle"
+          class="bar-value">0.00</text>
+    <text x="759.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 759.0 434.0)">
+      bruteforce_sha256_no_salt_maxlen4
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  proportion
+   ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+<div class="chart-card">
+  <h3>Vitesse moyenne de test (essais / seconde) (échelle logarithmique)</h3>
+  <svg viewBox="0 0 832 550" width="100%" style="max-width:832px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="812" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="812" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">100 000</text><line x1="70" y1="250.0" x2="812" y2="250.0" class="axis-gridline" /><text x="60" y="254.0" text-anchor="end" class="axis-tick">1M</text><line x1="70" y1="80.0" x2="812" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">10M</text><text x="20" y="250.0" text-anchor="middle" class="axis-unit" transform="rotate(-90 20 250.0)">essais/s</text>
+    
+    <rect x="88.0" y="218.3" width="70" height="201.7"
+          rx="6" fill="#5b8def" class="bar">
+      <title>dictionnaire_sha256: 1 536 900 essais/s</title>
+    </rect>
+    <text x="123.0" y="210.3" text-anchor="middle"
+          class="bar-value">1 536 900</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      dictionnaire_sha256
+    </text>
+    <rect x="194.0" y="218.7" width="70" height="201.3"
+          rx="6" fill="#5b8def" class="bar">
+      <title>dictionnaire_avec_sel: 1 527 790 essais/s</title>
+    </rect>
+    <text x="229.0" y="210.7" text-anchor="middle"
+          class="bar-value">1 527 790</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      dictionnaire_avec_sel
+    </text>
+    <rect x="300.0" y="216.7" width="70" height="203.3"
+          rx="6" fill="#5b8def" class="bar">
+      <title>dictionnaire_sans_sel: 1 570 592 essais/s</title>
+    </rect>
+    <text x="335.0" y="208.7" text-anchor="middle"
+          class="bar-value">1 570 592</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      dictionnaire_sans_sel
+    </text>
+    <rect x="406.0" y="222.2" width="70" height="197.8"
+          rx="6" fill="#5b8def" class="bar">
+      <title>dictionnaire_sha256_no_salt: 1 457 227 essais/s</title>
+    </rect>
+    <text x="441.0" y="214.2" text-anchor="middle"
+          class="bar-value">1 457 227</text>
+    <text x="441.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 441.0 434.0)">
+      dictionnaire_sha256_no_salt
+    </text>
+    <rect x="512.0" y="253.8" width="70" height="166.2"
+          rx="6" fill="#5b8def" class="bar">
+      <title>dictionnaire_argon2: 950 406.8 essais/s</title>
+    </rect>
+    <text x="547.0" y="245.8" text-anchor="middle"
+          class="bar-value">950 406.8</text>
+    <text x="547.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 547.0 434.0)">
+      dictionnaire_argon2
+    </text>
+    <rect x="618.0" y="242.8" width="70" height="177.2"
+          rx="6" fill="#5b8def" class="bar">
+      <title>dictionnaire_bcrypt: 1 101 846 essais/s</title>
+    </rect>
+    <text x="653.0" y="234.8" text-anchor="middle"
+          class="bar-value">1 101 846</text>
+    <text x="653.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 653.0 434.0)">
+      dictionnaire_bcrypt
+    </text>
+    <rect x="724.0" y="225.6" width="70" height="194.4"
+          rx="6" fill="#5b8def" class="bar">
+      <title>bruteforce_sha256_no_salt_maxlen4: 1 391 038 essais/s</title>
+    </rect>
+    <text x="759.0" y="217.6" text-anchor="middle"
+          class="bar-value">1 391 038</text>
+    <text x="759.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 759.0 434.0)">
+      bruteforce_sha256_no_salt_maxlen4
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  essais/s
+  — échelle log, chaque graduation = x10 ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+<div class="chart-card">
+  <h3>Nombre moyen d&#x27;essais avant arrêt (échelle logarithmique)</h3>
+  <svg viewBox="0 0 832 550" width="100%" style="max-width:832px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="812" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="812" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">10</text><line x1="70" y1="363.3" x2="812" y2="363.3" class="axis-gridline" /><text x="60" y="367.3" text-anchor="end" class="axis-tick">100</text><line x1="70" y1="306.7" x2="812" y2="306.7" class="axis-gridline" /><text x="60" y="310.7" text-anchor="end" class="axis-tick">1 000</text><line x1="70" y1="250.0" x2="812" y2="250.0" class="axis-gridline" /><text x="60" y="254.0" text-anchor="end" class="axis-tick">10 000</text><line x1="70" y1="193.3" x2="812" y2="193.3" class="axis-gridline" /><text x="60" y="197.3" text-anchor="end" class="axis-tick">100 000</text><line x1="70" y1="136.7" x2="812" y2="136.7" class="axis-gridline" /><text x="60" y="140.7" text-anchor="end" class="axis-tick">1M</text><line x1="70" y1="80.0" x2="812" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">10M</text><text x="20" y="250.0" text-anchor="middle" class="axis-unit" transform="rotate(-90 20 250.0)">essais</text>
+    
+    <rect x="88.0" y="306.1" width="70" height="113.9"
+          rx="6" fill="#e3a008" class="bar">
+      <title>dictionnaire_sha256: 1 023.4 essais</title>
+    </rect>
+    <text x="123.0" y="298.1" text-anchor="middle"
+          class="bar-value">1 023.4</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      dictionnaire_sha256
+    </text>
+    <rect x="194.0" y="300.2" width="70" height="119.8"
+          rx="6" fill="#e3a008" class="bar">
+      <title>dictionnaire_avec_sel: 1 298.9 essais</title>
+    </rect>
+    <text x="229.0" y="292.2" text-anchor="middle"
+          class="bar-value">1 298.9</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      dictionnaire_avec_sel
+    </text>
+    <rect x="300.0" y="300.2" width="70" height="119.8"
+          rx="6" fill="#e3a008" class="bar">
+      <title>dictionnaire_sans_sel: 1 298.9 essais</title>
+    </rect>
+    <text x="335.0" y="292.2" text-anchor="middle"
+          class="bar-value">1 298.9</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      dictionnaire_sans_sel
+    </text>
+    <rect x="406.0" y="300.2" width="70" height="119.8"
+          rx="6" fill="#e3a008" class="bar">
+      <title>dictionnaire_sha256_no_salt: 1 298.9 essais</title>
+    </rect>
+    <text x="441.0" y="292.2" text-anchor="middle"
+          class="bar-value">1 298.9</text>
+    <text x="441.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 441.0 434.0)">
+      dictionnaire_sha256_no_salt
+    </text>
+    <rect x="512.0" y="410.0" width="70" height="10.0"
+          rx="6" fill="#e3a008" class="bar">
+      <title>dictionnaire_argon2: 15.0 essais</title>
+    </rect>
+    <text x="547.0" y="402.0" text-anchor="middle"
+          class="bar-value">15.0</text>
+    <text x="547.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 547.0 434.0)">
+      dictionnaire_argon2
+    </text>
+    <rect x="618.0" y="410.0" width="70" height="10.0"
+          rx="6" fill="#e3a008" class="bar">
+      <title>dictionnaire_bcrypt: 15.0 essais</title>
+    </rect>
+    <text x="653.0" y="402.0" text-anchor="middle"
+          class="bar-value">15.0</text>
+    <text x="653.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 653.0 434.0)">
+      dictionnaire_bcrypt
+    </text>
+    <rect x="724.0" y="123.2" width="70" height="296.8"
+          rx="6" fill="#e3a008" class="bar">
+      <title>bruteforce_sha256_no_salt_maxlen4: 1 727 604 essais</title>
+    </rect>
+    <text x="759.0" y="115.2" text-anchor="middle"
+          class="bar-value">1 727 604</text>
+    <text x="759.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 759.0 434.0)">
+      bruteforce_sha256_no_salt_maxlen4
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  essais
+  — échelle log, chaque graduation = x10 ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+<div class="chart-card">
+  <h3>Débit brut de hachage par algorithme (échelle logarithmique)</h3>
+  <svg viewBox="0 0 408 550" width="100%" style="max-width:408px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="388" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="388" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">100 000</text><line x1="70" y1="250.0" x2="388" y2="250.0" class="axis-gridline" /><text x="60" y="254.0" text-anchor="end" class="axis-tick">1M</text><line x1="70" y1="80.0" x2="388" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">10M</text><text x="20" y="250.0" text-anchor="middle" class="axis-unit" transform="rotate(-90 20 250.0)">hash/s</text>
+    
+    <rect x="88.0" y="210.4" width="70" height="209.6"
+          rx="6" fill="#d9534f" class="bar">
+      <title>SHA-256: 1 710 322 hash/s</title>
+    </rect>
+    <text x="123.0" y="202.4" text-anchor="middle"
+          class="bar-value">1 710 322</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      SHA-256
+    </text>
+    <rect x="194.0" y="247.8" width="70" height="172.2"
+          rx="6" fill="#d9534f" class="bar">
+      <title>Argon2 (defaults): 1 030 822 hash/s</title>
+    </rect>
+    <text x="229.0" y="239.8" text-anchor="middle"
+          class="bar-value">1 030 822</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      Argon2 (defaults)
+    </text>
+    <rect x="300.0" y="287.4" width="70" height="132.6"
+          rx="6" fill="#d9534f" class="bar">
+      <title>bcrypt (cost=10): 602 445.9 hash/s</title>
+    </rect>
+    <text x="335.0" y="279.4" text-anchor="middle"
+          class="bar-value">602 445.9</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      bcrypt (cost=10)
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  hash/s
+  — échelle log, chaque graduation = x10 ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+<div class="chart-card">
+  <h3>Résistance — Préimage (nombre d&#x27;essais, mesuré vs théorique) (échelle logarithmique)</h3>
+  <svg viewBox="0 0 938 550" width="100%" style="max-width:938px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="918" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="918" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">10 000</text><line x1="70" y1="306.7" x2="918" y2="306.7" class="axis-gridline" /><text x="60" y="310.7" text-anchor="end" class="axis-tick">100 000</text><line x1="70" y1="193.3" x2="918" y2="193.3" class="axis-gridline" /><text x="60" y="197.3" text-anchor="end" class="axis-tick">1M</text><line x1="70" y1="80.0" x2="918" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">10M</text><text x="20" y="250.0" text-anchor="middle" class="axis-unit" transform="rotate(-90 20 250.0)">essais</text>
+    
+    <rect x="88.0" y="377.7" width="70" height="42.3"
+          rx="6" fill="#5b8def" class="bar">
+      <title>14b mesuré: 23 633.0 essais</title>
+    </rect>
+    <text x="123.0" y="369.7" text-anchor="middle"
+          class="bar-value">23 633.0</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      14b mesuré
+    </text>
+    <rect x="194.0" y="395.7" width="70" height="24.3"
+          rx="6" fill="#5b8def" class="bar">
+      <title>14b théorique: 16 384.0 essais</title>
+    </rect>
+    <text x="229.0" y="387.7" text-anchor="middle"
+          class="bar-value">16 384.0</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      14b théorique
+    </text>
+    <rect x="300.0" y="305.8" width="70" height="114.2"
+          rx="6" fill="#5b8def" class="bar">
+      <title>16b mesuré: 101 715.0 essais</title>
+    </rect>
+    <text x="335.0" y="297.8" text-anchor="middle"
+          class="bar-value">101 715.0</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      16b mesuré
+    </text>
+    <rect x="406.0" y="327.5" width="70" height="92.5"
+          rx="6" fill="#5b8def" class="bar">
+      <title>16b théorique: 65 536.0 essais</title>
+    </rect>
+    <text x="441.0" y="319.5" text-anchor="middle"
+          class="bar-value">65 536.0</text>
+    <text x="441.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 441.0 434.0)">
+      16b théorique
+    </text>
+    <rect x="512.0" y="195.4" width="70" height="224.6"
+          rx="6" fill="#5b8def" class="bar">
+      <title>18b mesuré: 959 632.0 essais</title>
+    </rect>
+    <text x="547.0" y="187.4" text-anchor="middle"
+          class="bar-value">959 632.0</text>
+    <text x="547.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 547.0 434.0)">
+      18b mesuré
+    </text>
+    <rect x="618.0" y="259.2" width="70" height="160.8"
+          rx="6" fill="#5b8def" class="bar">
+      <title>18b théorique: 262 144.0 essais</title>
+    </rect>
+    <text x="653.0" y="251.2" text-anchor="middle"
+          class="bar-value">262 144.0</text>
+    <text x="653.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 653.0 434.0)">
+      18b théorique
+    </text>
+    <rect x="724.0" y="147.4" width="70" height="272.6"
+          rx="6" fill="#5b8def" class="bar">
+      <title>20b mesuré: 2 540 145 essais</title>
+    </rect>
+    <text x="759.0" y="139.4" text-anchor="middle"
+          class="bar-value">2 540 145</text>
+    <text x="759.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 759.0 434.0)">
+      20b mesuré
+    </text>
+    <rect x="830.0" y="191.0" width="70" height="229.0"
+          rx="6" fill="#5b8def" class="bar">
+      <title>20b théorique: 1 048 576 essais</title>
+    </rect>
+    <text x="865.0" y="183.0" text-anchor="middle"
+          class="bar-value">1 048 576</text>
+    <text x="865.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 865.0 434.0)">
+      20b théorique
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  essais
+  — échelle log, chaque graduation = x10 ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+<div class="chart-card">
+  <h3>Résistance — Seconde préimage (nombre d&#x27;essais, mesuré vs théorique) (échelle logarithmique)</h3>
+  <svg viewBox="0 0 938 550" width="100%" style="max-width:938px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="918" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="918" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">1 000</text><line x1="70" y1="335.0" x2="918" y2="335.0" class="axis-gridline" /><text x="60" y="339.0" text-anchor="end" class="axis-tick">10 000</text><line x1="70" y1="250.0" x2="918" y2="250.0" class="axis-gridline" /><text x="60" y="254.0" text-anchor="end" class="axis-tick">100 000</text><line x1="70" y1="165.0" x2="918" y2="165.0" class="axis-gridline" /><text x="60" y="169.0" text-anchor="end" class="axis-tick">1M</text><line x1="70" y1="80.0" x2="918" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">10M</text><text x="20" y="250.0" text-anchor="middle" class="axis-unit" transform="rotate(-90 20 250.0)">essais</text>
+    
+    <rect x="88.0" y="345.3" width="70" height="74.7"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>14b mesuré: 7 568.0 essais</title>
+    </rect>
+    <text x="123.0" y="337.3" text-anchor="middle"
+          class="bar-value">7 568.0</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      14b mesuré
+    </text>
+    <rect x="194.0" y="316.8" width="70" height="103.2"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>14b théorique: 16 384.0 essais</title>
+    </rect>
+    <text x="229.0" y="308.8" text-anchor="middle"
+          class="bar-value">16 384.0</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      14b théorique
+    </text>
+    <rect x="300.0" y="303.5" width="70" height="116.5"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>16b mesuré: 23 443.0 essais</title>
+    </rect>
+    <text x="335.0" y="295.5" text-anchor="middle"
+          class="bar-value">23 443.0</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      16b mesuré
+    </text>
+    <rect x="406.0" y="265.6" width="70" height="154.4"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>16b théorique: 65 536.0 essais</title>
+    </rect>
+    <text x="441.0" y="257.6" text-anchor="middle"
+          class="bar-value">65 536.0</text>
+    <text x="441.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 441.0 434.0)">
+      16b théorique
+    </text>
+    <rect x="512.0" y="241.9" width="70" height="178.1"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>18b mesuré: 124 508.0 essais</title>
+    </rect>
+    <text x="547.0" y="233.9" text-anchor="middle"
+          class="bar-value">124 508.0</text>
+    <text x="547.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 547.0 434.0)">
+      18b mesuré
+    </text>
+    <rect x="618.0" y="214.4" width="70" height="205.6"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>18b théorique: 262 144.0 essais</title>
+    </rect>
+    <text x="653.0" y="206.4" text-anchor="middle"
+          class="bar-value">262 144.0</text>
+    <text x="653.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 653.0 434.0)">
+      18b théorique
+    </text>
+    <rect x="724.0" y="171.9" width="70" height="248.1"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>20b mesuré: 828 704.0 essais</title>
+    </rect>
+    <text x="759.0" y="163.9" text-anchor="middle"
+          class="bar-value">828 704.0</text>
+    <text x="759.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 759.0 434.0)">
+      20b mesuré
+    </text>
+    <rect x="830.0" y="163.2" width="70" height="256.8"
+          rx="6" fill="#9a6bd6" class="bar">
+      <title>20b théorique: 1 048 576 essais</title>
+    </rect>
+    <text x="865.0" y="155.2" text-anchor="middle"
+          class="bar-value">1 048 576</text>
+    <text x="865.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 865.0 434.0)">
+      20b théorique
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  essais
+  — échelle log, chaque graduation = x10 ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+<div class="chart-card">
+  <h3>Résistance — Collision (nombre d&#x27;essais, mesuré vs théorique) (échelle logarithmique)</h3>
+  <svg viewBox="0 0 938 550" width="100%" style="max-width:938px">
+    <line x1="70" y1="80" x2="70" y2="420" class="axis-line" /><line x1="70" y1="420" x2="918" y2="420" class="axis-line" /><line x1="70" y1="420.0" x2="918" y2="420.0" class="axis-gridline" /><text x="60" y="424.0" text-anchor="end" class="axis-tick">10</text><line x1="70" y1="335.0" x2="918" y2="335.0" class="axis-gridline" /><text x="60" y="339.0" text-anchor="end" class="axis-tick">100</text><line x1="70" y1="250.0" x2="918" y2="250.0" class="axis-gridline" /><text x="60" y="254.0" text-anchor="end" class="axis-tick">1 000</text><line x1="70" y1="165.0" x2="918" y2="165.0" class="axis-gridline" /><text x="60" y="169.0" text-anchor="end" class="axis-tick">10 000</text><line x1="70" y1="80.0" x2="918" y2="80.0" class="axis-gridline" /><text x="60" y="84.0" text-anchor="end" class="axis-tick">100 000</text><text x="20" y="250.0" text-anchor="middle" class="axis-unit" transform="rotate(-90 20 250.0)">essais</text>
+    
+    <rect x="88.0" y="382.0" width="70" height="38.0"
+          rx="6" fill="#e3792c" class="bar">
+      <title>16b mesuré: 28.0 essais</title>
+    </rect>
+    <text x="123.0" y="374.0" text-anchor="middle"
+          class="bar-value">28.0</text>
+    <text x="123.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 123.0 434.0)">
+      16b mesuré
+    </text>
+    <rect x="194.0" y="292.0" width="70" height="128.0"
+          rx="6" fill="#e3792c" class="bar">
+      <title>16b théorique: 320.8 essais</title>
+    </rect>
+    <text x="229.0" y="284.0" text-anchor="middle"
+          class="bar-value">320.8</text>
+    <text x="229.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 229.0 434.0)">
+      16b théorique
+    </text>
+    <rect x="300.0" y="245.6" width="70" height="174.4"
+          rx="6" fill="#e3792c" class="bar">
+      <title>20b mesuré: 1 126.0 essais</title>
+    </rect>
+    <text x="335.0" y="237.6" text-anchor="middle"
+          class="bar-value">1 126.0</text>
+    <text x="335.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 335.0 434.0)">
+      20b mesuré
+    </text>
+    <rect x="406.0" y="240.8" width="70" height="179.2"
+          rx="6" fill="#e3792c" class="bar">
+      <title>20b théorique: 1 283.4 essais</title>
+    </rect>
+    <text x="441.0" y="232.8" text-anchor="middle"
+          class="bar-value">1 283.4</text>
+    <text x="441.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 441.0 434.0)">
+      20b théorique
+    </text>
+    <rect x="512.0" y="214.8" width="70" height="205.2"
+          rx="6" fill="#e3792c" class="bar">
+      <title>24b mesuré: 2 592.0 essais</title>
+    </rect>
+    <text x="547.0" y="206.8" text-anchor="middle"
+          class="bar-value">2 592.0</text>
+    <text x="547.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 547.0 434.0)">
+      24b mesuré
+    </text>
+    <rect x="618.0" y="189.6" width="70" height="230.4"
+          rx="6" fill="#e3792c" class="bar">
+      <title>24b théorique: 5 133.5 essais</title>
+    </rect>
+    <text x="653.0" y="181.6" text-anchor="middle"
+          class="bar-value">5 133.5</text>
+    <text x="653.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 653.0 434.0)">
+      24b théorique
+    </text>
+    <rect x="724.0" y="141.4" width="70" height="278.6"
+          rx="6" fill="#e3792c" class="bar">
+      <title>28b mesuré: 18 931.0 essais</title>
+    </rect>
+    <text x="759.0" y="133.4" text-anchor="middle"
+          class="bar-value">18 931.0</text>
+    <text x="759.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 759.0 434.0)">
+      28b mesuré
+    </text>
+    <rect x="830.0" y="138.4" width="70" height="281.6"
+          rx="6" fill="#e3792c" class="bar">
+      <title>28b théorique: 20 534.1 essais</title>
+    </rect>
+    <text x="865.0" y="130.4" text-anchor="middle"
+          class="bar-value">20 534.1</text>
+    <text x="865.0" y="434.0" text-anchor="end"
+          class="bar-label" transform="rotate(-35 865.0 434.0)">
+      28b théorique
+    </text>
+  </svg>
+  <p class="chart-caption">Axe des ordonnées (vertical, à gauche) :
+  essais
+  — échelle log, chaque graduation = x10 ·
+  axe des abscisses (horizontal, en bas) : type d'attaque/algorithme ·
+  valeur exacte affichée au-dessus de chaque barre.</p>
+</div>
+
+  <p class="footer-note">
+    Généré par src/generate_dashboard.py à partir de results/*.csv — survolez une barre pour
+    voir la valeur exacte. Ce fichier est autonome (SVG inline, aucun script externe)
+    et peut être ouvert hors ligne.
+  </p>
+</body>
+</html>

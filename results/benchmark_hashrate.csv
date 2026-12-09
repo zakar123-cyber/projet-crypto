@@ -1,0 +1,4 @@
+algorithme,hachages_par_seconde
+SHA-256,1710322.0527014323
+bcrypt (cost=10),602445.9307898037
+Argon2 (defaults),1030821.5636810622
